@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "football-match-analyzer-scaffold"
+version = "0.0.1"
+description = "Comment-only modular architecture scaffold for a football analytics graduation project"
+requires-python = ">=3.10"
+# Dependencies intentionally omitted until actual implementations are selected.
+
+[tool.setuptools.packages.find]
+where = ["src"]

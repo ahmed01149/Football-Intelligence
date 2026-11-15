@@ -1,0 +1,11 @@
+# Point these to real compatible model weights after implementation.
+models:
+  M1_players: null
+  M2_ball: null
+  M3_pitch_keypoints: null
+  M4_team_classifier: null
+  M5_reid: null
+  M6_jersey_ocr: null
+  M7_event_model: null
+  M8_tactical_sequence: null
+  M9_report_llm: null

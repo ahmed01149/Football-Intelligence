@@ -1,0 +1,332 @@
+football_match_analyzer_scaffold/
+├── assets/
+│   ├── icons/
+│   │   └── .gitkeep
+│   └── pitch_templates/
+│       └── .gitkeep
+├── configs/
+│   ├── .gitkeep
+│   ├── base.example.yaml
+│   └── models.example.yaml
+├── data/
+│   ├── annotation_sets/
+│   │   └── .gitkeep
+│   ├── cache/
+│   │   ├── detections/
+│   │   │   └── .gitkeep
+│   │   ├── events/
+│   │   │   └── .gitkeep
+│   │   └── tracks/
+│   │       └── .gitkeep
+│   ├── exports/
+│   │   └── .gitkeep
+│   ├── matches/
+│   │   └── .gitkeep
+│   └── raw_videos/
+│       └── .gitkeep
+├── docs/
+│   ├── .gitkeep
+│   ├── EXECUTION_ORDER.md
+│   ├── FEATURE_TO_FILE_MAP.md
+│   ├── MODEL_INVENTORY.md
+│   └── MODULE_INDEX.md
+├── models/
+│   └── weights/
+│       └── .gitkeep
+├── scripts/
+│   └── .gitkeep
+├── src/
+│   └── football_analyzer/
+│       ├── analytics/
+│       │   ├── __init__.py
+│       │   ├── defensive_metrics.py
+│       │   ├── goalkeeper_metrics.py
+│       │   ├── heatmaps.py
+│       │   ├── match_summary.py
+│       │   ├── movement_metrics.py
+│       │   ├── pass_metrics.py
+│       │   ├── passing_network.py
+│       │   ├── period_comparison.py
+│       │   ├── player_statistics.py
+│       │   ├── possession_metrics.py
+│       │   ├── pressure_metrics.py
+│       │   ├── set_piece_metrics.py
+│       │   ├── shot_metrics.py
+│       │   ├── team_statistics.py
+│       │   ├── territory_metrics.py
+│       │   ├── vaep_metrics.py
+│       │   ├── xg_metrics.py
+│       │   └── xt_metrics.py
+│       ├── calibration/
+│       │   ├── __init__.py
+│       │   ├── calibration_quality.py
+│       │   ├── camera_motion.py
+│       │   ├── field_geometry.py
+│       │   ├── homography_estimator.py
+│       │   ├── landmark_correspondence.py
+│       │   └── pitch_projector.py
+│       ├── config/
+│       │   ├── __init__.py
+│       │   ├── model_registry.py
+│       │   ├── paths.py
+│       │   ├── processing_profiles.py
+│       │   ├── settings.py
+│       │   └── thresholds.py
+│       ├── contracts/
+│       │   ├── __init__.py
+│       │   ├── confidence.py
+│       │   ├── detections.py
+│       │   ├── events.py
+│       │   ├── findings.py
+│       │   ├── frames.py
+│       │   ├── identities.py
+│       │   ├── jobs.py
+│       │   ├── pitch.py
+│       │   ├── possession.py
+│       │   ├── statistics.py
+│       │   ├── tactics.py
+│       │   └── tracks.py
+│       ├── data_collection/
+│       │   ├── __init__.py
+│       │   ├── active_learning.py
+│       │   ├── annotation_io.py
+│       │   ├── dataset_catalog.py
+│       │   ├── dataset_split.py
+│       │   ├── frame_extractor.py
+│       │   └── quality_review.py
+│       ├── desktop/
+│       │   ├── controllers/
+│       │   │   ├── __init__.py
+│       │   │   ├── analysis_controller.py
+│       │   │   ├── export_controller.py
+│       │   │   └── import_controller.py
+│       │   ├── views/
+│       │   │   ├── __init__.py
+│       │   │   ├── import_match.py
+│       │   │   ├── match_dashboard.py
+│       │   │   ├── player_dashboard.py
+│       │   │   ├── processing_view.py
+│       │   │   ├── report_view.py
+│       │   │   ├── settings_view.py
+│       │   │   ├── tactical_dashboard.py
+│       │   │   └── team_dashboard.py
+│       │   ├── widgets/
+│       │   │   ├── __init__.py
+│       │   │   ├── pattern_browser.py
+│       │   │   ├── pitch_widget.py
+│       │   │   └── video_player.py
+│       │   ├── workers/
+│       │   │   ├── __init__.py
+│       │   │   ├── analysis_worker.py
+│       │   │   └── export_worker.py
+│       │   ├── __init__.py
+│       │   ├── app.py
+│       │   ├── main_window.py
+│       │   └── session_state.py
+│       ├── evaluation/
+│       │   ├── __init__.py
+│       │   ├── detection_eval.py
+│       │   ├── end_to_end_benchmark.py
+│       │   ├── event_eval.py
+│       │   ├── geometry_eval.py
+│       │   ├── identity_eval.py
+│       │   ├── report_audit.py
+│       │   ├── tactical_eval.py
+│       │   └── tracking_eval.py
+│       ├── events/
+│       │   ├── __init__.py
+│       │   ├── carry_detector.py
+│       │   ├── cross_detector.py
+│       │   ├── dribble_detector.py
+│       │   ├── duel_detector.py
+│       │   ├── event_fusion.py
+│       │   ├── event_timeline.py
+│       │   ├── foul_card_detector.py
+│       │   ├── goal_verifier.py
+│       │   ├── goalkeeper_event_detector.py
+│       │   ├── interception_detector.py
+│       │   ├── offside_review.py
+│       │   ├── pass_detector.py
+│       │   ├── set_piece_detector.py
+│       │   ├── shot_detector.py
+│       │   ├── substitution_detector.py
+│       │   ├── tackle_detector.py
+│       │   ├── transition_detector.py
+│       │   └── turnover_recovery.py
+│       ├── identity/
+│       │   ├── __init__.py
+│       │   ├── jersey_evidence.py
+│       │   ├── lineup_registry.py
+│       │   ├── player_identity_resolver.py
+│       │   └── team_assignment.py
+│       ├── ingest/
+│       │   ├── __init__.py
+│       │   ├── camera_cut_detector.py
+│       │   ├── clock_alignment.py
+│       │   ├── frame_sampler.py
+│       │   ├── metadata_resolver.py
+│       │   ├── replay_detector.py
+│       │   ├── scoreboard_reader.py
+│       │   ├── video_probe.py
+│       │   └── video_reader.py
+│       ├── models/
+│       │   ├── advanced/
+│       │   │   ├── __init__.py
+│       │   │   ├── ball_flight_model.py
+│       │   │   ├── player_pose_model.py
+│       │   │   ├── possession_value_model.py
+│       │   │   ├── xg_model.py
+│       │   │   └── xpass_model.py
+│       │   ├── identity/
+│       │   │   ├── __init__.py
+│       │   │   ├── jersey_number_reader.py
+│       │   │   ├── player_reid.py
+│       │   │   └── team_classifier.py
+│       │   ├── language/
+│       │   │   ├── __init__.py
+│       │   │   └── report_llm.py
+│       │   ├── recognition/
+│       │   │   ├── __init__.py
+│       │   │   ├── tactical_sequence_model.py
+│       │   │   └── temporal_event_classifier.py
+│       │   ├── vision/
+│       │   │   ├── __init__.py
+│       │   │   ├── ball_detector.py
+│       │   │   ├── pitch_keypoint_detector.py
+│       │   │   └── player_detector.py
+│       │   ├── __init__.py
+│       │   └── runtime.py
+│       ├── pipeline/
+│       │   ├── __init__.py
+│       │   ├── job_manager.py
+│       │   ├── orchestrator.py
+│       │   ├── quality_gate.py
+│       │   ├── resource_manager.py
+│       │   ├── stage_analytics.py
+│       │   ├── stage_events.py
+│       │   ├── stage_export.py
+│       │   ├── stage_geometry.py
+│       │   ├── stage_ingest.py
+│       │   ├── stage_reports.py
+│       │   ├── stage_state.py
+│       │   ├── stage_tactics.py
+│       │   ├── stage_tracking.py
+│       │   └── stage_vision.py
+│       ├── reporting/
+│       │   ├── __init__.py
+│       │   ├── claim_validator.py
+│       │   ├── csv_export.py
+│       │   ├── evidence_index.py
+│       │   ├── finding_builder.py
+│       │   ├── html_export.py
+│       │   ├── match_report.py
+│       │   ├── narrative_generator.py
+│       │   ├── pdf_export.py
+│       │   ├── player_report.py
+│       │   ├── tactical_report.py
+│       │   └── team_report.py
+│       ├── state/
+│       │   ├── __init__.py
+│       │   ├── action_sequences.py
+│       │   ├── ball_contact_candidates.py
+│       │   ├── ball_control_estimator.py
+│       │   ├── play_phase_segmenter.py
+│       │   ├── pressure_estimator.py
+│       │   ├── team_possession.py
+│       │   └── visibility_coverage.py
+│       ├── storage/
+│       │   ├── __init__.py
+│       │   ├── analytics_repository.py
+│       │   ├── artifact_store.py
+│       │   ├── checkpoint_store.py
+│       │   ├── database.py
+│       │   ├── event_repository.py
+│       │   ├── finding_repository.py
+│       │   ├── project_repository.py
+│       │   ├── schema_migrations.py
+│       │   └── tracking_repository.py
+│       ├── tactics/
+│       │   ├── patterns/
+│       │   │   ├── __init__.py
+│       │   │   ├── clustering.py
+│       │   │   ├── outcome_evaluator.py
+│       │   │   ├── pattern_catalog.py
+│       │   │   ├── primitives.py
+│       │   │   ├── rule_templates.py
+│       │   │   └── sequence_embeddings.py
+│       │   ├── __init__.py
+│       │   ├── attack_routes.py
+│       │   ├── build_up_analysis.py
+│       │   ├── counterattack_analysis.py
+│       │   ├── dangerous_turnovers.py
+│       │   ├── defensive_blocks.py
+│       │   ├── error_candidates.py
+│       │   ├── formation_estimator.py
+│       │   ├── free_space.py
+│       │   ├── marking_analysis.py
+│       │   ├── numerical_overloads.py
+│       │   ├── off_ball_runs.py
+│       │   ├── pass_decisions.py
+│       │   ├── pass_options.py
+│       │   ├── passing_lanes.py
+│       │   ├── pitch_control.py
+│       │   ├── player_roles.py
+│       │   ├── pressing_analysis.py
+│       │   ├── set_piece_routines.py
+│       │   ├── team_shape.py
+│       │   └── turning_points.py
+│       ├── tests/
+│       │   ├── __init__.py
+│       │   ├── test_ball_control.py
+│       │   ├── test_pass_detector.py
+│       │   ├── test_pattern_rules.py
+│       │   ├── test_pipeline_resume.py
+│       │   ├── test_pitch_projection.py
+│       │   ├── test_possession_metrics.py
+│       │   ├── test_report_grounding.py
+│       │   └── test_tracking_identity.py
+│       ├── tracking/
+│       │   ├── __init__.py
+│       │   ├── ball_tracker.py
+│       │   ├── occlusion_manager.py
+│       │   ├── player_tracker.py
+│       │   ├── track_smoother.py
+│       │   └── track_stitcher.py
+│       ├── training/
+│       │   ├── __init__.py
+│       │   ├── calibrate_advanced_models.py
+│       │   ├── export_models.py
+│       │   ├── finetune_ball.py
+│       │   ├── finetune_identity.py
+│       │   ├── finetune_pitch.py
+│       │   ├── finetune_players.py
+│       │   ├── train_tactical_patterns.py
+│       │   └── train_temporal_events.py
+│       ├── vision/
+│       │   ├── __init__.py
+│       │   ├── ball_candidate_ranker.py
+│       │   ├── bbox_postprocessor.py
+│       │   ├── frame_preprocessor.py
+│       │   └── player_cropper.py
+│       ├── visualization/
+│       │   ├── __init__.py
+│       │   ├── annotation_editor_data.py
+│       │   ├── clip_extractor.py
+│       │   ├── draw_detections.py
+│       │   ├── event_annotations.py
+│       │   ├── heatmap_renderer.py
+│       │   ├── pass_network_chart.py
+│       │   ├── pitch_board.py
+│       │   ├── shot_map.py
+│       │   ├── space_overlay.py
+│       │   ├── tactical_overlays.py
+│       │   ├── timeline_chart.py
+│       │   └── video_compositor.py
+│       ├── __init__.py
+│       ├── __main__.py
+│       └── cli.py
+├── .env.example
+├── .gitignore
+├── FILE_TREE.txt
+├── pyproject.toml
+└── README.md

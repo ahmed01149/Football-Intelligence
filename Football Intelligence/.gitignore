@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+models/weights/*
+!models/weights/.gitkeep
+data/raw_videos/*
+!data/raw_videos/.gitkeep
+data/cache/
+data/exports/*
+!data/exports/.gitkeep
+*.sqlite3
+*.log

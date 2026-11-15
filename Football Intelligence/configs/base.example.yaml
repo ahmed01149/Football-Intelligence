@@ -1,0 +1,7 @@
+# Configuration example only; config loader is not implemented.
+project_name: football_match_analyzer
+input_video: null
+output_directory: data/exports
+model_profile: standard
+compute_device: auto
+cache_enabled: true
